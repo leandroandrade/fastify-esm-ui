@@ -1,6 +1,6 @@
 # Pinned by digest as well as tag: a tag can be re-pushed, a digest cannot. Dependabot
 # (docker ecosystem) keeps both up to date.
-FROM node:26.12.1-trixie-slim@sha256:94816674c62774da0d099a947bf4613b9e1972a2733abd0d0cd80e795f8411d0 AS build
+FROM node:26.14.0-trixie-slim@sha256:0266f6c9d930c7e62881a56f737231ea23fc02b0e96703da0784a09032f71389 AS build
 
 RUN apt-get update \
   && apt-get install -y --no-install-recommends dumb-init \
@@ -18,7 +18,7 @@ RUN npx @tailwindcss/cli -i ./templates/css/custom.css -o ./public/css/styles.cs
 RUN npm run js:build
 RUN npm prune --omit=dev
 
-FROM node:26.12.1-trixie-slim@sha256:94816674c62774da0d099a947bf4613b9e1972a2733abd0d0cd80e795f8411d0
+FROM node:26.14.0-trixie-slim@sha256:0266f6c9d930c7e62881a56f737231ea23fc02b0e96703da0784a09032f71389
 
 RUN apt-get update \
   && apt-get upgrade -y \
